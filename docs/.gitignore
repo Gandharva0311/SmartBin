@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Node
+node_modules/
+dist/
+
+# AI model files
+*.pth
+*.pt
+*.onnx
+
+# Uploaded files and local data
+uploads/
+*.log
+
+# Editors and operating systems
+.vscode/
+.DS_Store
+Thumbs.db

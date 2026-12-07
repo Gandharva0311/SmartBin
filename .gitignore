@@ -1,24 +1,7 @@
-# Python
-__pycache__/
-*.py[cod]
-.venv/
-venv/
-.pytest_cache/
-.ruff_cache/
-# Node
 node_modules/
 dist/
-.expo/
-# Env & secrets
 .env
-.env.*
-!.env.example
-# Uploads / models
-backend/uploads/
-ai/models/*.pt
-ai/models/*.onnx
-# OS / IDE
+.venv/
+__pycache__/
+*.pyc
 .DS_Store
-.idea/
-.vscode/
-*.log

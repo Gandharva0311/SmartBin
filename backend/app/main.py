@@ -1,29 +1,25 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import health
-from app.core.config import get_settings
-
-settings = get_settings()
-
 app = FastAPI(
-    title=settings.app_name,
+    title="SmartBin API",
+    description="Software-only smart waste management platform API",
     version="0.1.0",
-    description="SmartBin smart waste management API. All bin data is simulated demo data.",
-    debug=settings.debug,
 )
 
+# Development CORS. Restrict origins before production deployment.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.cors_origin_list,
+    allow_origins=["http://localhost:5173"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-app.include_router(health.router, prefix="/api/v1")
+@app.get("/")
+async def root():
+    return {"message": "Welcome to SmartBin API"}
 
-
-@app.get("/", include_in_schema=False)
-def root() -> dict:
-    return {"message": "SmartBin API is running", "docs": "/docs"}
+@app.get("/health")
+async def health():
+    return {"status": "ok", "project": "SmartBin"}

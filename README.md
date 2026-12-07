@@ -1,36 +1,43 @@
-# SmartBin – Smart Waste Management Platform
+# SmartBin – software-only hackathon starter
 
-Software-only smart-city platform: bin discovery, simulated fill-level tracking,
-collection management, complaints and AI waste classification.
-**No hardware is used. All bin data is simulated demo data and is labelled as such.**
+A website-first starter for a city waste-bin discovery and management platform.
 
-## Monorepo layout
-| Folder | Purpose | Status |
-|---|---|---|
-| `frontend/website/` | React + Vite + Tailwind admin website | Phase 1 scaffold |
-| `backend/app/` | FastAPI backend | Phase 1 scaffold |
-| `mobile/app/` | React Native + Expo Android app | Phase 10 |
-| `database/` | PostgreSQL/PostGIS, Alembic, seeds | Phase 3 |
-| `ai/` | Waste-classification inference code | Phase 9 |
-| `simulator/` | Python bin fill-level simulator | Phase 7 |
-| `docs/` | Documentation, diagrams | ongoing |
-| `tests/` | Backend / integration tests | ongoing |
+## Stack
+- Frontend: React + Vite
+- Styling: Tailwind CSS v4 + custom CSS
+- Routing: React Router
+- Icons: Lucide React
+- Maps: React Leaflet + OpenStreetMap
+- Backend starter: FastAPI
+- Database (next phase): PostgreSQL + PostGIS
 
-## Quick start
+## Frontend setup
 ```bash
-# Backend (terminal 1)
-cd backend
-python3 -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-cp .env.example .env                                   # Windows: copy .env.example .env
-uvicorn app.main:app --reload --port 8000
-# -> http://localhost:8000/docs
-
-# Frontend (terminal 2)
-cd frontend/website
+cd frontend
 npm install
-cp .env.example .env
 npm run dev
-# -> http://localhost:5173
 ```
-See `backend/README.md` and `frontend/website/README.md` for details and troubleshooting.
+
+Open the local URL printed by Vite.
+
+## Backend setup
+Python 3.11+ recommended.
+```bash
+cd backend
+python -m venv .venv
+# Windows PowerShell:
+.venv\Scripts\Activate.ps1
+# macOS/Linux:
+source .venv/bin/activate
+
+pip install -r requirements.txt
+uvicorn app.main:app --reload
+```
+Backend health endpoint: http://127.0.0.1:8000/health
+API docs: http://127.0.0.1:8000/docs
+
+## Notes
+- The bin records and map points are demo data, not verified public bins.
+- The initial map center is a Bengaluru demo coordinate. Replace it with the chosen pilot city.
+- The AI page is a UI placeholder. It does not claim to classify images yet; connect a real model/API in a later phase.
+- Bin fill levels are simulated demo values, not sensor readings.
